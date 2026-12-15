@@ -1,0 +1,22 @@
+flowchart TD
+    S([Mulai refresh User]) --> V{User aktif dan role user}
+    V -- Tidak --> Z([Selesai tanpa hasil])
+    V -- Ya --> CV[Ambil atau bangun vektor konten]
+    CV --> RM[Bentuk matriks rating User Anime]
+    RM --> N[Hitung Pearson shrinkage dan pilih tetangga positif]
+    N --> P[Bentuk profil konten dari rating minimal 7 dan preferensi genre]
+    P --> C[Ambil anime publik yang layak]
+    C --> X[Buang anime yang sudah dinilai atau disembunyikan]
+    X --> SC[Hitung skor CF CBF dan bobot adaptif per kandidat]
+    SC --> F{Skor tersedia}
+    F -- CF dan CBF --> H[Gabungkan secara hybrid]
+    F -- Hanya CF --> OCF[Gunakan skor CF]
+    F -- Hanya CBF --> OCB[Gunakan skor CBF]
+    F -- Tidak ada --> POP[Gunakan popularity fallback]
+    H --> R[Urutkan skor menurun dan ID anime menaik saat seri]
+    OCF --> R
+    OCB --> R
+    POP --> R
+    R --> T[Ambil Top N]
+    T --> D[Transaksi ganti rekomendasi User]
+    D --> E([Selesai])

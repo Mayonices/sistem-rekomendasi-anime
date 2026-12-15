@@ -1,0 +1,38 @@
+flowchart LR
+    Guest((Guest))
+    User((User))
+    Admin((Admin))
+
+    subgraph NOCTURNE
+      UC1[Melihat home dan katalog]
+      UC2[Melihat detail anime]
+      UC3[Registrasi dan login]
+      UC4[Mengatur preferensi genre]
+      UC5[Memberikan atau menghapus rating]
+      UC6[Mengelola daftar tontonan dan favorit]
+      UC7[Menyembunyikan anime]
+      UC8[Melihat rekomendasi personal]
+      UC9[Mengelola katalog dan genre]
+      UC10[Mengelola status user]
+      UC11[Mengimpor katalog CSV]
+      UC12[Mengelola konfigurasi dan rebuild model]
+      UC13[Menjalankan modul penelitian]
+      UC14[Mengunduh laporan penelitian]
+    end
+
+    Guest --> UC1
+    Guest --> UC2
+    Guest --> UC3
+    User --> UC1
+    User --> UC2
+    User --> UC4
+    User --> UC5
+    User --> UC6
+    User --> UC7
+    User --> UC8
+    Admin --> UC9
+    Admin --> UC10
+    Admin --> UC11
+    Admin --> UC12
+    Admin --> UC13
+    Admin --> UC14

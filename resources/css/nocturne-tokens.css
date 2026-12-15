@@ -1,0 +1,39 @@
+/* NOCTURNE v22 — semantic tokens shared by public, User, and Admin surfaces. */
+:root {
+    color-scheme: dark;
+    --nc-background: #090d14;
+    --nc-background-deep: #070a10;
+    --nc-surface: #111722;
+    --nc-surface-raised: #171e2a;
+    --nc-surface-interactive: #1d2532;
+    --nc-text: #f0f3f7;
+    --nc-text-secondary: #c6cdd8;
+    --nc-text-muted: #9ca7b7;
+    --nc-border: rgba(221, 228, 239, 0.12);
+    --nc-border-strong: rgba(221, 228, 239, 0.22);
+    --nc-accent: #b7a7dc;
+    --nc-accent-strong: #d8ccef;
+    --nc-accent-soft: rgba(183, 167, 220, 0.13);
+    --nc-focus: #d8ccef;
+    --nc-success: #7fc0a4;
+    --nc-warning: #d4b77d;
+    --nc-danger: #d68f9a;
+    --nc-font-ui:
+        'Segoe UI Variable', 'Instrument Sans', Inter, ui-sans-serif, system-ui,
+        sans-serif;
+    --nc-font-display: Georgia, 'Times New Roman', serif;
+    --nc-space-1: 0.25rem;
+    --nc-space-2: 0.5rem;
+    --nc-space-3: 0.75rem;
+    --nc-space-4: 1rem;
+    --nc-space-6: 1.5rem;
+    --nc-space-8: 2rem;
+    --nc-space-12: 3rem;
+    --nc-radius-sm: 0.5rem;
+    --nc-radius-md: 0.75rem;
+    --nc-radius-lg: 1rem;
+    --nc-shadow-raised: 0 20px 50px rgba(0, 0, 0, 0.34);
+    --nc-container: 85rem;
+    --nc-motion-fast: 160ms;
+    --nc-motion-standard: 210ms;
+}

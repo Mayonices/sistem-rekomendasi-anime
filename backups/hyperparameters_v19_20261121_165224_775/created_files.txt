@@ -1,0 +1,5 @@
+app\Services\Research\HyperparameterSweepV19.php
+app\Http\Controllers\Admin\HyperparameterV19Controller.php
+resources\js\pages\admin\hyperparameters-v19.tsx
+resources\css\nocturne-hyperparams-v19.css
+tests\test_hyperparameters_v19.php

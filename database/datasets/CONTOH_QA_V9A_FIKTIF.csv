@@ -1,0 +1,3 @@
+source_id,title_romaji,title_english,genres,format,season_year,episodes,external_score,external_popularity,synopsis,cover_url,audience_rating,is_adult,is_published
+EXM001,Sample Harbor,Sample Harbor,Adventure|Slice of Life,TV,2025,12,7.8,30,"Anime fiktif untuk memeriksa fungsi CSV, bukan dataset riset.",,GENERAL,0,0
+EXM002,Sample Observatory,Sample Observatory,Sci-Fi|Mystery,MOVIE,2024,1,8.1,40,"Contoh metadata sintetis untuk demonstrasi validasi.",,TEEN,0,0

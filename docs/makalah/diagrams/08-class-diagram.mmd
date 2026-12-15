@@ -1,0 +1,64 @@
+classDiagram
+    class Anime {
+      +genres()
+      +themes()
+      +studios()
+      +ratings()
+      +scopePublicVisible()
+    }
+    class User {
+      +ratings()
+      +recommendations()
+      +genres()
+      +isAdmin()
+    }
+    class UserRating
+    class Recommendation
+    class Genre
+    class Theme
+    class Studio
+    class RatingController
+    class RatingCenterV17Controller
+    class PreferenceController
+    class RecommendationController
+    class HybridRecommender {
+      +config()
+      +generateForUser()
+      +rebuildAll()
+      -profile()
+      -popularity()
+    }
+    class ContentVectorBuilder {
+      +rebuild()
+      +vectors()
+      +rebuildSimilarities()
+    }
+    class RecommendationMath {
+      +pearson()
+      +cosine()
+      +clamp()
+    }
+    class RecommendationRefreshQueue {
+      +dispatch()
+      +pending()
+    }
+    class RefreshUserRecommendations {
+      +handle()
+      +failed()
+    }
+
+    User "1" --> "many" UserRating
+    Anime "1" --> "many" UserRating
+    User "1" --> "many" Recommendation
+    Anime "1" --> "many" Recommendation
+    Anime "many" --> "many" Genre
+    Anime "many" --> "many" Theme
+    Anime "many" --> "many" Studio
+    RatingController --> RecommendationRefreshQueue
+    RatingCenterV17Controller --> RecommendationRefreshQueue
+    PreferenceController --> RecommendationRefreshQueue
+    RecommendationController --> Recommendation
+    RecommendationRefreshQueue --> RefreshUserRecommendations
+    RefreshUserRecommendations --> HybridRecommender
+    HybridRecommender --> ContentVectorBuilder
+    HybridRecommender --> RecommendationMath

@@ -1,0 +1,76 @@
+erDiagram
+    USERS ||--o{ USER_RATINGS : memberi
+    ANIME ||--o{ USER_RATINGS : dinilai
+    USERS ||--o{ USER_GENRE_PREFERENCES : memilih
+    GENRES ||--o{ USER_GENRE_PREFERENCES : dipilih
+    ANIME ||--o{ ANIME_GENRES : memiliki
+    GENRES ||--o{ ANIME_GENRES : mengelompokkan
+    ANIME ||--o{ ANIME_THEMES : memiliki
+    THEMES ||--o{ ANIME_THEMES : mengelompokkan
+    ANIME ||--o{ ANIME_STUDIOS : diproduksi
+    STUDIOS ||--o{ ANIME_STUDIOS : memproduksi
+    USERS ||--o{ USER_ANIME_LISTS : menyimpan
+    ANIME ||--o{ USER_ANIME_LISTS : masuk_daftar
+    USERS ||--o{ USER_FAVORITES : memfavoritkan
+    ANIME ||--o{ USER_FAVORITES : difavoritkan
+    USERS ||--o{ USER_ANIME_FEEDBACK : menyembunyikan
+    ANIME ||--o{ USER_ANIME_FEEDBACK : menerima_feedback
+    USERS ||--o{ USER_INTERACTIONS : melakukan
+    ANIME o|--o{ USER_INTERACTIONS : terkait
+    ANIME ||--o{ ANIME_FEATURE_VECTORS : direpresentasikan
+    ANIME ||--o{ ANIME_SIMILARITIES : sumber
+    ANIME ||--o{ ANIME_SIMILARITIES : pembanding
+    USERS ||--o{ USER_SIMILARITIES : user_a
+    USERS ||--o{ USER_SIMILARITIES : user_b
+    USERS ||--o{ RECOMMENDATIONS : menerima
+    ANIME ||--o{ RECOMMENDATIONS : direkomendasikan
+    MODEL_RUNS o|--o{ RECOMMENDATIONS : menghasilkan
+    MODEL_RUNS ||--o{ MODEL_EVALUATIONS : dievaluasi
+
+    USERS {
+      bigint id PK
+      string username UK
+      string email UK
+      enum role
+      boolean is_active
+      string onboarding_status
+    }
+    ANIME {
+      bigint id PK
+      string slug UK
+      enum source
+      string title_romaji
+      text synopsis
+      decimal community_rating
+      boolean is_published
+      boolean is_adult
+    }
+    USER_RATINGS {
+      bigint id PK
+      bigint user_id FK
+      bigint anime_id FK
+      tinyint rating
+    }
+    RECOMMENDATIONS {
+      bigint id PK
+      bigint user_id FK
+      bigint anime_id FK
+      bigint model_run_id FK
+      decimal cf_score
+      decimal cb_score
+      decimal cf_weight
+      decimal final_score
+      smallint rank_position
+    }
+    ANIME_FEATURE_VECTORS {
+      bigint anime_id PK_FK
+      string model_version PK
+      json features_json
+    }
+    USER_SIMILARITIES {
+      bigint user_a_id PK_FK
+      bigint user_b_id PK_FK
+      string model_version PK
+      decimal similarity
+      smallint common_ratings
+    }

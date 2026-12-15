@@ -1,0 +1,58 @@
+/* v14 — Dashboard-only layout. NOCTURNE's original type, palette, and cards remain intact. */
+.nd14-side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    align-self: start;
+}
+.nd14-side-stack .nd11-library { width: 100%; }
+.nd14-side-stack .nd11-genres {
+    width: 100%;
+    margin: 0;
+    padding: 22px;
+    background: #151b24;
+    border-color: #303743;
+}
+.nd14-side-stack .nd11-genres .nd11-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 16px;
+    gap: 9px;
+}
+.nd14-side-stack .nd11-genres .nd11-section-heading h2 { font-size: 21px; }
+.nd14-side-stack .nd11-genres .nd11-section-heading > a {
+    font-size: 11px;
+    padding: 0;
+}
+.nd14-side-stack .nd11-genre-links { gap: 8px; }
+.nd14-side-stack .nd11-genre-links > a { max-width: 100%; }
+.nd14-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 13px;
+    margin: 0 0 16px;
+    border: 1px solid #403b4c;
+    border-radius: 8px;
+    background: #1b202b;
+    color: #c5bed3;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.nd14-refresh-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #c6b7db;
+}
+@media (max-width: 1120px) {
+    .nd14-side-stack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+    .nd14-side-stack .nd11-library-items { grid-template-columns: 1fr; }
+}
+@media (max-width: 740px) {
+    .nd14-side-stack { display: flex; flex-direction: column; }
+    .nd14-side-stack .nd11-genres { padding: 20px; }
+    .nd14-side-stack .nd11-library-items { grid-template-columns: 1fr; }
+}

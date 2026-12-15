@@ -1,0 +1,17 @@
+flowchart LR
+    CF[Prediksi UBCF skala 1 sampai 10] --> NC[Normalisasi CF menjadi prediksi dikurangi 1 dibagi 9]
+    CB[Cosine profil User dan vektor anime] --> NCB[Skor CBF 0 sampai 1]
+    R[Jumlah rating User] --> W[Bobot CF adaptif]
+    S[Dukungan tetangga kandidat] --> W
+    BC[Bobot dasar CF] --> W
+    NC --> A{Ketersediaan skor}
+    NCB --> A
+    W --> A
+    A -- Keduanya --> H[Final sama dengan w kali CF ditambah 1 kurang w kali CBF]
+    A -- Hanya CF --> F1[Final sama dengan CF]
+    A -- Hanya CBF --> F2[Final sama dengan CBF]
+    A -- Tidak ada --> F3[Popularity fallback]
+    H --> T[Clamp 0 sampai 1 lalu ranking Top N]
+    F1 --> T
+    F2 --> T
+    F3 --> T

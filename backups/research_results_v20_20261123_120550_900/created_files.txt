@@ -1,0 +1,5 @@
+app\Services\Research\ResearchResultsV20.php
+app\Http\Controllers\Admin\ResearchResultsV20Controller.php
+resources\js\pages\admin\research-results-v20.tsx
+resources\css\nocturne-research-results-v20.css
+tests\test_research_results_v20.php

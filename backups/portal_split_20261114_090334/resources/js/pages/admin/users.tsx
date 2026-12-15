@@ -1,0 +1,9 @@
+import React,{FormEvent,useState} from 'react';import {router,Link} from '@inertiajs/react';import Shell from '@/components/atlas/shell';import AdminNav from '@/components/atlas/admin-nav';import type {Pagination} from '@/components/atlas/types';
+type Member={id:number;name:string;email:string;username:string;is_active:boolean;created_at:string};
+export default function Users({users,filters}:{users:Pagination<Member>;filters:{q?:string}}){
+    const [q,setQ]=useState(filters.q||'');const search=(e:FormEvent)=>{e.preventDefault();router.get('/admin/users',{q});};
+    return <Shell title="Manajemen pengguna" mode="admin"><div className="atlas-container page-space"><p className="eyebrow">ADMIN / ACCESS MANAGEMENT</p><div className="page-title-row"><h1>User <em>directory.</em></h1><p>Nonaktifkan atau pulihkan akun tanpa menghapus data penilaian pengguna.</p></div><AdminNav/>
+        <form className="filter-bar" onSubmit={search}><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Cari nama atau email"/><button type="submit" className="atlas-button">Cari ↗</button></form>
+        <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Pengguna</th><th>Username</th><th>Status</th><th>Aksi</th></tr></thead><tbody>{users.data.map(u=><tr key={u.id}><td><strong>{u.name}</strong><small>{u.email}</small></td><td>@{u.username}</td><td><span className={`run-status ${u.is_active?'completed':'failed'}`}>{u.is_active?'Aktif':'Nonaktif'}</span></td><td><button className="quiet-link" onClick={()=>{if(window.confirm(`Ubah status akun ${u.name}?`))router.patch(`/admin/users/${u.id}/status`);}}>{u.is_active?'Nonaktifkan':'Aktifkan'} ↗</button></td></tr>)}</tbody></table></div><div className="pagination"><span>{users.prev_page_url&&<Link href={users.prev_page_url}>← Sebelumnya</Link>}</span><span>{users.next_page_url&&<Link href={users.next_page_url}>Berikutnya →</Link>}</span></div>
+    </div></Shell>;
+}

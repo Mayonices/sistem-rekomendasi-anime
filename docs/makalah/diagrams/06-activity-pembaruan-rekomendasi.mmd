@@ -1,0 +1,13 @@
+flowchart TD
+    S([Perubahan rating preferensi atau hide]) --> D[RecommendationRefreshQueue membuat token pending]
+    D --> Q[Dispatch RefreshUserRecommendations ke queue recommendations setelah commit]
+    Q --> W[Queue Worker mengambil job]
+    W --> M[WithoutOverlapping per User]
+    M --> U{User masih aktif dan role user}
+    U -- Tidak --> CP[Hapus status pending jika token masih sama]
+    U -- Ya --> G[HybridRecommender generateForUser]
+    G --> P[Hitung dan simpan Top N dalam transaksi]
+    P --> CP
+    CP --> E([Selesai])
+    W -. gagal .-> B[Retry dengan backoff 15 30 60 120 detik]
+    B -. maksimal 5 percobaan .-> F[Log kegagalan dan bersihkan pending]

@@ -1,0 +1,24 @@
+flowchart LR
+    G[Guest] -->|HTTP| FE[React 19 dan Inertia 3]
+    U[User] -->|HTTP terautentikasi| FE
+    A[Admin] -->|HTTP terautentikasi| FE
+    FE --> RT[Laravel 13 Routes dan Middleware]
+    RT --> CT[Controllers]
+    CT --> MD[Eloquent Models]
+    CT --> RS[Recommendation Services]
+    CT --> QS[RecommendationRefreshQueue]
+    QS --> J[Laravel Queue Job]
+    J --> HR[HybridRecommender]
+    RS --> DB[(MariaDB atau MySQL)]
+    MD --> DB
+    HR --> DB
+    CT --> RF[(Berkas laporan penelitian JSON)]
+
+    subgraph Filter akses
+      EA[EnsureActive]
+      EU[EnsureUser]
+      ED[EnsureAdmin]
+    end
+    RT -. menerapkan .-> EA
+    RT -. menerapkan .-> EU
+    RT -. menerapkan .-> ED

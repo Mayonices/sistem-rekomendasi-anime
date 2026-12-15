@@ -1,0 +1,19 @@
+import React, {FormEvent, useState} from 'react';
+import { router,Link } from '@inertiajs/react';
+import Shell from '@/components/atlas/shell';
+import AnimeCard from '@/components/atlas/anime-card';
+import type {Anime,Genre,Pagination} from '@/components/atlas/types';
+export default function Browse({anime,genres,filters}:{anime:Pagination<Anime>;genres:Genre[];filters:{q?:string;genre?:string;year?:number;sort?:string}}){
+    const [q,setQ]=useState(filters.q||'');const [genre,setGenre]=useState(filters.genre||'');const [year,setYear]=useState(filters.year?String(filters.year):'');const [sort,setSort]=useState(filters.sort||'popular');
+    const submit=(e:FormEvent)=>{e.preventDefault();router.get('/anime',{q,genre,year,sort},{preserveState:true});};
+    return <Shell title="Jelajahi katalog"><div className="atlas-container page-space"><p className="eyebrow">THE INDEX / EXPLORE</p><div className="page-title-row"><h1>Find your next <em>obsession.</em></h1><p>Jelajahi katalog berdasarkan genre, judul, dan tahun rilis.</p></div>
+        <form onSubmit={submit} className="filter-bar"><label className="search-field"><span>⌕</span><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Cari judul anime..." aria-label="Judul anime"/></label>
+            <select aria-label="Genre" value={genre} onChange={e=>setGenre(e.target.value)}><option value="">Semua genre</option>{genres.map(g=><option key={g.id} value={g.slug}>{g.name}</option>)}</select>
+            <input className="year-field" aria-label="Tahun" type="number" value={year} placeholder="Tahun" onChange={e=>setYear(e.target.value)} min="1950" max="2100" />
+            <select aria-label="Urutkan" value={sort} onChange={e=>setSort(e.target.value)}><option value="popular">Popularitas</option><option value="score">Rating</option><option value="newest">Terbaru</option><option value="title">A — Z</option></select>
+            <button className="atlas-button" type="submit">Terapkan ↗</button></form>
+        <div className="results-count"><span>{anime.total} judul ditemukan</span><span>PAGE {String(anime.current_page).padStart(2,'0')} / {String(anime.last_page).padStart(2,'0')}</span></div>
+        {anime.data.length?<div className="anime-grid">{anime.data.map(item=><AnimeCard key={item.id} anime={item}/>)}</div>:<div className="empty-state">Tidak ada anime yang cocok. Coba ubah pencarian atau filter.</div>}
+        <div className="pagination"><span>{anime.prev_page_url?<Link href={anime.prev_page_url}>← Sebelumnya</Link>:null}</span><span>{anime.next_page_url?<Link href={anime.next_page_url}>Berikutnya →</Link>:null}</span></div>
+    </div></Shell>;
+}

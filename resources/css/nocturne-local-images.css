@@ -1,0 +1,13 @@
+/* NOCTURNE local cover/banner uploads; no global navbar changes */
+.nli-upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 6px}
+.nli-upload-panel{min-width:0;display:grid;align-content:start;gap:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025);border-radius:18px;padding:16px}
+.nli-image-frame{width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#131927;border:1px dashed rgba(255,255,255,.16);border-radius:13px}
+.nli-cover-frame{height:245px}.nli-banner-frame{height:245px}
+.nli-image-frame img{width:100%;height:100%;object-fit:contain}
+.nli-placeholder{color:#a7b1c2;font-size:13px;text-align:center;padding:18px}
+.nli-upload-panel .field{margin:0}.nli-upload-panel input[type=file]{font-size:12px;padding:12px;max-width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#121824;color:#e9ecf6}
+.nli-upload-panel input[type=file]::file-selector-button{background:#c7b6e7;border:0;border-radius:10px;padding:8px 12px;margin-right:10px;cursor:pointer}
+.nli-upload-hint{font-size:12px;line-height:1.7;color:#aab5c5;margin:10px 0 18px}
+.na-banner{width:100%;max-height:300px;aspect-ratio:16/4.8;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:20px;margin:26px 0;background:#0d1220}
+.na-banner img{width:100%;height:100%;object-fit:cover}
+@media(max-width:780px){.nli-upload-grid{grid-template-columns:1fr}.na-banner{aspect-ratio:16/7}}

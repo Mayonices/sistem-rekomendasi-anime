@@ -1,0 +1,15 @@
+flowchart TD
+    S([Mulai]) --> A[Admin login]
+    A --> P{Pilih proses}
+    P -- Form katalog --> F[Isi metadata anime genre theme studio dan status publikasi]
+    F --> V[Validasi dan simpan melalui AnimeManagementController]
+    P -- Impor CSV --> C[Unggah CSV maksimal 5 MB]
+    C --> H[Validasi header dan maksimal 3000 baris]
+    H --> R[Normalisasi metadata dan filter kelayakan publikasi]
+    R --> T[Transaksi per baris dan sinkronisasi genre]
+    V --> RV[Tinjau katalog]
+    T --> RV
+    RV --> M{Perlu memperbarui model}
+    M -- Ya --> Q[Admin menjadwalkan rebuild model]
+    M -- Tidak --> E([Selesai])
+    Q --> E

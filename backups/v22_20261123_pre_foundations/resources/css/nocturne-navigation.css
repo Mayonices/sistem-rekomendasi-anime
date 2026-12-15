@@ -1,0 +1,83 @@
+/* NOCTURNE v4: exactly one navigation component across public/user/admin. */
+.nc-site-header{
+    position:sticky;top:0;z-index:90;width:100%;
+    background:rgba(9,13,21,.94);border-bottom:1px solid rgba(255,255,255,.085);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    color:#ecf0f6;font-family:'Segoe UI Variable','Inter',system-ui,sans-serif;
+}
+.nc-site-header--admin{background:rgba(9,17,22,.96)}
+.nc-site-header *{box-sizing:border-box}
+.nc-site-header a,.nc-site-header a:hover{text-decoration:none}
+.nc-header-inner{
+    width:100%;max-width:1540px;min-height:82px;margin:0 auto;
+    padding:0 clamp(18px,3.5vw,56px);display:flex;align-items:center;gap:clamp(12px,2vw,28px)
+}
+.nc-brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;color:#eef1f8!important;min-width:0}
+.nc-brand-icon{
+    width:42px;height:42px;display:grid;place-items:center;border-radius:13px;
+    border:1px solid rgba(188,168,231,.42);background:rgba(185,161,236,.06);
+    font:italic 26px Georgia,serif;letter-spacing:-.1em
+}
+.nc-brand-icon span{color:#bea9e8}
+.nc-brand-wordmark{display:grid;gap:4px}
+.nc-brand-wordmark strong{font-size:12px;letter-spacing:.17em;font-weight:750;line-height:1.15;color:#eef1f8}
+.nc-brand-wordmark small{font-size:9px;letter-spacing:.15em;color:#9aa6b8;line-height:1.2}
+.nc-desktop-nav{display:flex;align-items:center;justify-content:center;gap:3px;margin:0 auto;min-width:0}
+.nc-nav-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:1px solid transparent;border-radius:11px;padding:10px 11px;white-space:nowrap;
+    font-size:12px;font-weight:650;color:#aeb7c7!important;line-height:1.2;
+    transition:background .2s,border-color .2s,color .2s
+}
+.nc-nav-link svg{flex:0 0 auto;opacity:.85}
+.nc-nav-link:hover{color:#f6f5fb!important;background:rgba(255,255,255,.05)}
+.nc-nav-link--active,.nc-nav-link--active:hover{
+    color:#f2eaff!important;background:rgba(184,163,234,.14);border-color:rgba(184,163,234,.22)
+}
+.nc-site-header--admin .nc-nav-link--active,.nc-site-header--admin .nc-nav-link--active:hover{
+    color:#e1f9f6!important;background:rgba(115,194,183,.12);border-color:rgba(115,194,183,.24)
+}
+.nc-header-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto;margin-left:auto}
+.nc-view-public{display:inline-flex;align-items:center;gap:5px;padding:7px 8px;font-size:11px;color:#a7b0be!important;white-space:nowrap}
+.nc-view-public:hover{color:#fff!important}
+.nc-account{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;max-width:165px;min-width:0;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.04)}
+.nc-avatar{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:50%;background:rgba(184,163,234,.18);color:#f0e6ff;font-size:11px;font-weight:750}
+.nc-site-header--admin .nc-avatar{background:rgba(115,194,183,.18);color:#dbfff7}
+.nc-account-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8edf6;font-size:11px}
+.nc-logout{display:inline-flex;gap:7px;align-items:center;padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.025);color:#d6dce7!important;cursor:pointer;font-size:11px;font-weight:600}
+.nc-logout:hover{background:rgba(255,255,255,.07);color:#fff!important}
+.nc-auth-actions{display:flex;align-items:center;gap:10px}
+.nc-login{font-size:12px;color:#cbd3df!important;padding:8px}
+.nc-register{display:inline-flex;align-items:center;gap:10px;padding:10px 15px;border-radius:999px;background:linear-gradient(135deg,#efe7ff,#cdb7f4);font-size:12px;font-weight:700;color:#14131a!important}
+.nc-mobile-toggle{display:none;place-items:center;width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:rgba(255,255,255,.03);color:#fff;cursor:pointer}
+.nc-mobile-panel{position:absolute;top:100%;right:clamp(14px,3.5vw,56px);width:min(360px,calc(100vw - 28px));padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:0 0 18px 18px;background:#111827;box-shadow:0 24px 55px rgba(0,0,0,.48)}
+.nc-mobile-panel nav{display:grid;gap:5px}
+.nc-mobile-panel .nc-nav-link{justify-content:flex-start;padding:14px}
+.nc-mobile-extra{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;margin-top:8px;border-top:1px solid rgba(255,255,255,.09);font-size:12px;color:#d8e0ea!important}
+.nc-mobile-auth{display:flex;gap:10px;margin-top:10px}
+.nc-mobile-auth a{flex:1;text-align:center;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#e7e9f1!important;font-size:12px}
+.nc-site-header a:focus-visible,.nc-site-header button:focus-visible{outline:2px solid #b8a3ea;outline-offset:3px}
+/* Keep the exact same width and position on Shell and role dashboards. */
+.nc-public-page > .nc-site-header,.noct-full-workspace > .nc-site-header{margin:0}
+@media(max-width:1320px){
+    .nc-header-inner{gap:12px;padding-inline:22px}
+    .nc-nav-link{padding-inline:9px;gap:6px}
+    .nc-view-public span{display:none}
+}
+@media(max-width:1120px){
+    .nc-desktop-nav{display:none}
+    .nc-mobile-toggle{display:grid}
+    .nc-header-inner{min-height:72px}
+}
+@media(max-width:620px){
+    .nc-header-inner{padding-inline:15px}
+    .nc-brand-wordmark small{display:none}
+    .nc-account{padding:4px;max-width:none;border:0;background:transparent}
+    .nc-account-name{display:none}
+    .nc-logout{padding:10px}
+    .nc-logout span{display:none}
+    .nc-auth-actions{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+    .nc-site-header *, .nc-site-header *::before, .nc-site-header *::after{transition:none!important;animation:none!important}
+}

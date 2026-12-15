@@ -1,0 +1,5 @@
+app\Services\Research\HybridWeightSweepV18.php
+app\Http\Controllers\Admin\HybridWeightV18Controller.php
+resources\js\pages\admin\hybrid-weights-v18.tsx
+resources\css\nocturne-hybrid-v18.css
+tests\test_hybrid_weights_v18.php

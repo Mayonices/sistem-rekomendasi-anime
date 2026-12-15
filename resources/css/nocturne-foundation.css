@@ -1,0 +1,114 @@
+@import './nocturne-tokens.css';
+
+/* Incremental v22 foundation, scoped away from Laravel starter-kit screens. */
+.atlas-app,
+.noct-portal--topnav {
+    --bg: var(--nc-background);
+    --surface: var(--nc-surface);
+    --surface2: var(--nc-surface-raised);
+    --surface-2: var(--nc-surface-raised);
+    --line: var(--nc-border);
+    --border: var(--nc-border);
+    --ink: var(--nc-text);
+    --text: var(--nc-text);
+    --muted: var(--nc-text-muted);
+    --accent: var(--nc-accent);
+    --accent-2: var(--nc-accent);
+    --aqua: var(--nc-accent);
+    --display: var(--nc-font-display);
+    --ui: var(--nc-font-ui);
+    --portal-accent: var(--nc-accent);
+    --portal-soft: var(--nc-accent-soft);
+    --portal-line: var(--nc-border);
+    --portal-panel: var(--nc-surface);
+    --portal-muted: var(--nc-text-muted);
+    color: var(--nc-text);
+    background-color: var(--nc-background);
+    font-family: var(--nc-font-ui);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.atlas-app .atlas-container,
+.noct-portal--topnav .atlas-container {
+    width: 100%;
+    max-width: var(--nc-container);
+}
+
+.atlas-app .atlas-button,
+.atlas-app .atlas-button-ghost,
+.noct-portal--topnav .atlas-button,
+.noct-portal--topnav .atlas-button-ghost,
+.noct-portal--topnav .noct-cta {
+    min-height: 2.75rem;
+    border-radius: var(--nc-radius-sm);
+    transition:
+        color var(--nc-motion-fast) ease,
+        background-color var(--nc-motion-fast) ease,
+        border-color var(--nc-motion-fast) ease,
+        opacity var(--nc-motion-fast) ease;
+}
+
+.atlas-app .atlas-button:hover,
+.noct-portal--topnav .atlas-button:hover,
+.noct-portal--topnav .noct-cta:hover {
+    transform: none;
+}
+
+.atlas-app :is(input, select, textarea),
+.noct-portal--topnav :is(input, select, textarea) {
+    color: var(--nc-text);
+    border-color: var(--nc-border-strong);
+    background-color: var(--nc-background-deep);
+}
+
+.atlas-app :is(input, select, textarea)::placeholder,
+.noct-portal--topnav :is(input, select, textarea)::placeholder {
+    color: var(--nc-text-muted);
+    opacity: 0.78;
+}
+
+.atlas-app :is(a, button, input, select, textarea):focus-visible,
+.noct-portal--topnav :is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--nc-focus);
+    outline-offset: 3px;
+}
+
+.atlas-app :is(button, [role='button']):disabled,
+.noct-portal--topnav :is(button, [role='button']):disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+}
+
+.atlas-app :is(.empty-state, .n5-empty, .n8-empty, .nr17-empty),
+.noct-portal--topnav :is(.noct-empty, .n5-empty, .n8-empty, .nr17-empty) {
+    color: var(--nc-text-muted);
+    border-color: var(--nc-border-strong);
+    background: var(--nc-surface);
+}
+
+@media (max-width: 40rem) {
+    .atlas-app :is(input, select, textarea),
+    .noct-portal--topnav :is(input, select, textarea) {
+        font-size: 1rem;
+    }
+
+    .atlas-app :is(button, .atlas-button, .atlas-button-ghost),
+    .noct-portal--topnav :is(button, .atlas-button, .atlas-button-ghost) {
+        min-height: 2.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .atlas-app *,
+    .atlas-app *::before,
+    .atlas-app *::after,
+    .noct-portal--topnav *,
+    .noct-portal--topnav *::before,
+    .noct-portal--topnav *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

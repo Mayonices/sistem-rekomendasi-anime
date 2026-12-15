@@ -1,0 +1,23 @@
+flowchart TD
+    S([Mulai]) --> O[User membuka Rating Center]
+    O --> L[Server memuat anime publik dan rating milik User]
+    L --> I[User memilih nilai 1 sampai 10]
+    I --> SV[User menyimpan maksimal 100 perubahan]
+    SV --> V{Validasi berhasil}
+    V -- Tidak --> E1[Tampilkan kesalahan tanpa perubahan parsial]
+    E1 --> I
+    V -- Ya --> TX[Mulai transaksi dan kunci baris anime terurut]
+    TX --> C{Nilai berubah}
+    C -- Tidak --> N[Catat sebagai no op]
+    C -- Ya --> UR[Update or create user rating]
+    UR --> AG[Hitung ulang jumlah dan rerata komunitas]
+    AG --> NX{Masih ada baris}
+    N --> NX
+    NX -- Ya --> C
+    NX -- Tidak --> CM[Commit transaksi]
+    CM --> Q{Ada perubahan}
+    Q -- Tidak --> R0[Return changed 0 tanpa job]
+    Q -- Ya --> DJ[Dispatch satu job setelah commit]
+    DJ --> R1[Tampilkan status antrean]
+    R0 --> END([Selesai])
+    R1 --> END

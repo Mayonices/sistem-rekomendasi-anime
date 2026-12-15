@@ -1,0 +1,77 @@
+/* NOCTURNE v10 — restrained editorial UI; no changes to the original design tokens. */
+.nux-dashboard {width:100%;max-width:1500px;margin:0 auto;color:#f1f2f6}
+.nux-welcome {display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:8px 0 28px}
+.nux-overline {font-size:10px!important;font-weight:750!important;letter-spacing:.19em!important;line-height:1.5!important;color:#baa9d5!important;margin:0 0 11px!important}
+.nux-welcome h1 {font-size:clamp(32px,3.8vw,54px);letter-spacing:-.045em;font-weight:650;line-height:1.16;margin:0 0 11px;max-width:750px}
+.nux-welcome h1 em {font-family:Georgia,serif;color:#c9b7df;font-weight:400}
+.nux-welcome p:not(.nux-overline) {max-width:580px;margin:0;color:#a4adbb;font-size:13px;line-height:1.75}
+.nux-link-button {display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;padding:12px 17px;border:1px solid #655b7a;border-radius:9px;background:#242133;color:#e8dff6!important;font-size:12px;font-weight:700}
+.nux-link-button:hover {background:#302a40}
+.nux-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 26px}
+.nux-stat {display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;gap:3px;min-width:0;padding:18px 20px;border:1px solid #2c313d;border-radius:12px;background:#151a23;color:inherit!important;transition:background .18s,border-color .18s}
+.nux-stat:hover {border-color:#696078;background:#1b1f2a}
+.nux-stat-icon {grid-column:2;grid-row:1;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#282337;color:#c9b2e8}
+.nux-stat-value {grid-column:1;grid-row:1;font-size:31px;line-height:1.2;letter-spacing:-.035em;font-weight:650}
+.nux-stat-label {grid-column:1/-1;grid-row:2;margin-top:6px;font-size:12px;color:#d7dce6}
+.nux-stat small {grid-column:1/-1;grid-row:3;color:#8792a2;font-size:10px}
+.nux-setup-note {display:flex;align-items:center;gap:12px;margin:0 0 26px;padding:13px 16px;border:1px solid #514966;border-radius:10px;background:#201e2b;color:#c5bdd0;font-size:12px;line-height:1.6}
+.nux-setup-note>svg {flex:0 0 auto;color:#c6b3e3}.nux-setup-note strong {color:#ebe5f3}.nux-setup-note>a {display:inline-flex;align-items:center;gap:6px;margin-left:auto;color:#e5d5f7!important;white-space:nowrap;font-weight:700}
+.nux-discovery {margin:38px 0 46px}
+.nux-section-heading {display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin:0 0 18px}
+.nux-section-heading h2 {font-size:clamp(22px,2.6vw,30px);letter-spacing:-.025em;line-height:1.18;margin:0}
+.nux-section-heading p:not(.nux-overline) {font-size:12px;line-height:1.7;color:#96a0af;margin:8px 0 0}
+.nux-section-heading>a {display:inline-flex;align-items:center;gap:7px;color:#cdbce5!important;font-size:12px;font-weight:650;white-space:nowrap;padding-bottom:4px}
+.nux-section-heading>a:hover {color:#fff!important}
+.nux-spotlight {display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,34%);min-height:285px;overflow:hidden;border:1px solid #32303f;border-radius:15px;background:linear-gradient(120deg,#211f2c,#151923 68%);color:#f5f2fa!important;transition:border-color .2s,transform .2s}
+.nux-spotlight:hover {border-color:#776788;transform:translateY(-2px)}
+.nux-spotlight-text {padding:clamp(20px,3vw,38px);min-width:0;align-self:center}
+.nux-spotlight-tag {display:inline-flex;align-items:center;gap:9px;font-size:10px;font-weight:750;letter-spacing:.13em;color:#cbb3eb}
+.nux-spotlight h3 {font-size:clamp(25px,3.2vw,43px);letter-spacing:-.03em;line-height:1.13;font-weight:650;margin:14px 0 9px}
+.nux-spotlight-genres {font-size:11px!important;color:#bfb2d5!important;margin:0 0 16px!important;letter-spacing:.05em}
+.nux-spotlight-summary {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12px!important;line-height:1.8!important;max-width:620px;color:#b1b8c5!important;margin:0 0 18px!important}
+.nux-spotlight-action {display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#e7d8ff}
+.nux-spotlight-art {min-height:260px;position:relative;display:grid;place-items:center;background:linear-gradient(135deg,#343047,#181c26);overflow:hidden;color:#b1a2cb;font:italic 30px Georgia,serif;letter-spacing:.14em}
+.nux-spotlight-art img {height:100%;width:100%;position:absolute;inset:0;object-fit:cover;object-position:top center;filter:saturate(.9)}
+.nux-anime-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:20px 0 0}
+.nux-anime-row .anime-card {min-width:0}
+.nux-empty {display:grid;justify-items:start;gap:10px;padding:30px;border:1px dashed #485063;border-radius:12px;background:#161b24;color:#a9b3c1;font-size:12px}
+.nux-empty svg {color:#c2a8e0}.nux-empty strong {color:#f1ecf7;font-size:14px}.nux-empty a {display:inline-flex;align-items:center;gap:7px;color:#d6baf5!important;font-weight:700;margin-top:5px}
+.nux-two-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;margin:12px 0 55px}
+.nux-two-columns>.nux-section-heading h2 {font-size:24px}
+.nux-list {border:1px solid #303542;border-radius:12px;background:#151a23;overflow:hidden}
+.nux-list-item {display:flex;align-items:center;gap:13px;min-height:70px;padding:12px 17px;color:#e7e9f0!important;border-bottom:1px solid #292e3a;transition:background .18s}
+.nux-list-item:last-child {border-bottom:0}.nux-list-item:hover {background:#202632}
+.nux-list-cover {width:35px;height:47px;border-radius:5px;display:grid;place-items:center;flex:0 0 35px;overflow:hidden;background:#272c3b;color:#baa7d5}
+.nux-list-cover img {width:100%;height:100%;object-fit:cover}
+.nux-list-icon {width:36px;height:36px;border-radius:50%;background:#302a40;color:#d1b9f1;display:grid;place-items:center;flex:0 0 36px}
+.nux-list-copy {display:grid;gap:4px;flex:1;min-width:0}.nux-list-copy strong {font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nux-list-copy small {font-size:10px;color:#96a0b0}
+.nux-list-item>svg:last-child {color:#8e94a4;flex:0 0 auto}
+.nux-rating-score {font-size:19px;font-weight:750;line-height:1;color:#e0c8ff}.nux-rating-score small {font-size:10px;color:#a7a0b5;font-weight:500}
+.nux-list-empty {padding:25px;color:#a0aabc;font-size:12px;line-height:1.75}
+/* Personal account popover: global navigation remains unchanged outside User role. */
+.nux-profile {position:relative;z-index:110}
+.nux-profile-trigger {cursor:pointer;color:inherit;font-family:inherit}.nux-profile-trigger:hover {background:rgba(185,170,214,.11);border-color:rgba(204,180,235,.25)}
+.nux-profile-trigger>svg:last-child {flex-shrink:0;color:#b0a8bc;transition:transform .2s}.nux-chevron-open {transform:rotate(180deg)}
+.nux-profile-panel {position:absolute;right:0;top:calc(100% + 12px);width:min(290px,calc(100vw - 24px));padding:9px;border-radius:13px;border:1px solid #394052;background:#151b25;box-shadow:0 28px 65px #0009;z-index:120;color:#ebedf6}
+.nux-profile-heading {display:flex;align-items:center;gap:11px;padding:13px 12px 16px;border-bottom:1px solid #303746;margin-bottom:8px}
+.nux-profile-avatar {display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border-radius:50%;background:#302940;color:#e0d2f2;font-size:14px;font-weight:800}
+.nux-profile-heading div {display:grid;gap:3px;min-width:0}.nux-profile-heading strong {font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nux-profile-heading small {font-size:10px;color:#8996a8}
+.nux-menu-label {font-size:9px;letter-spacing:.16em;color:#8590a1;margin:10px 12px 6px}
+.nux-profile-panel>a,.nux-profile-panel>button {display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;padding:10px 12px;color:#c4ccd9!important;font-size:12px;text-align:left;border-radius:7px;cursor:pointer;font-family:inherit}
+.nux-profile-panel>a:hover,.nux-profile-panel>button:hover {background:#282d3b;color:#fff!important}.nux-profile-panel svg {color:#bba7d7}
+.nux-profile-divider {height:1px;background:#303746;margin:7px 9px}
+.nux-profile-panel .nux-profile-logout {color:#e7b8bb!important}.nux-profile-panel .nux-profile-logout svg {color:#e7b8bb}
+/* Rating semantics: my score and community score are distinct. */
+.nux-my-rating {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;margin-top:10px;border:1px solid #394151;border-radius:8px;background:#1a202b;color:#aeb8ca;font-size:11px;line-height:1.4}
+.nux-my-rating strong {color:#e1cef7;font-size:11px;white-space:nowrap}
+.nux-my-rating--none strong {color:#a5adbb;font-weight:550}
+.nux-rating-filter {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 21px;color:#a3adbd;font-size:12px}
+.nux-rating-filter select {min-height:37px;border:1px solid #323c4c;border-radius:8px;background:#111720;padding:8px 34px 8px 12px;color:#e5e8f0;font-size:12px}
+.nux-rating-filter small {color:#8894a6}
+.interaction-panel .rating-control select:invalid {color:#909bab}
+.interaction-panel .rating-control button:disabled {opacity:.45;cursor:not-allowed;filter:none}
+.nux-rating-help {font-size:11px;color:#9fa8b7;margin-top:8px;line-height:1.55}
+@media(max-width:1050px){.nux-stats {grid-template-columns:repeat(2,minmax(0,1fr))}.nux-two-columns {grid-template-columns:1fr}.nux-welcome {align-items:flex-start}}
+@media(max-width:720px){.nux-welcome {display:block}.nux-welcome .nux-link-button {margin-top:18px}.nux-spotlight {grid-template-columns:1fr}.nux-spotlight-art {height:220px;min-height:0;grid-row:1}.nux-spotlight-art img {object-position:center 25%}.nux-anime-row {grid-template-columns:repeat(2,minmax(0,1fr))}.nux-section-heading {align-items:flex-start}.nux-spotlight-text {padding:23px}.nux-profile-panel {right:-42px}}
+@media(max-width:480px){.nux-welcome h1 {font-size:34px}.nux-stats {gap:9px}.nux-stat {padding:14px}.nux-stat-value {font-size:27px}.nux-section-heading {display:block}.nux-section-heading>a {margin-top:12px}.nux-anime-row {grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.nux-setup-note {flex-wrap:wrap}.nux-setup-note>a {margin-left:0}.nux-profile-panel {right:-58px}}
+@media(prefers-reduced-motion:reduce){.nux-dashboard *,.nux-profile * {transition:none!important}}

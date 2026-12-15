@@ -1,0 +1,18 @@
+flowchart TD
+    S([Mulai]) --> P[Guest membuka registrasi atau login]
+    P --> K{Jenis proses}
+    K -- Registrasi --> VR[Validasi nama email unik password dan konfirmasi]
+    VR --> OKR{Valid}
+    OKR -- Tidak --> ER[Tampilkan kesalahan]
+    ER --> P
+    OKR -- Ya --> CU[Buat akun role user aktif dan onboarding pending]
+    CU --> AU[Autentikasi akun]
+    K -- Login --> VL[Fortify memvalidasi kredensial]
+    VL --> OKL{Kredensial valid dan akun aktif}
+    OKL -- Tidak --> EL[Tolak akses]
+    OKL -- Ya --> AU
+    AU --> R{Role}
+    R -- Admin --> AD[Dashboard Admin]
+    R -- User --> UD[Dashboard User atau onboarding]
+    AD --> E([Selesai])
+    UD --> E
